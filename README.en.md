@@ -8,7 +8,8 @@ Ver 0.0.2 Soon （2027
 </p>
 
 <p align="center">
-  <a href="README.md">日本語版はこちら</a>
+  <a href="docs/README.ja.md">日本語版はこちら</a> ·
+  <a href="README.md">简体中文</a>
 </p>
 
 <p align="center">
@@ -161,7 +162,7 @@ Select **English** in the upper-right corner to switch the interface. Hover over
 
 ### Change the interface language
 
-Click **English** in the upper-right corner to use the English interface. Click **日本語** in the same place to switch back. GodotProbe remembers your choice when you reopen it.
+Click **English** in the upper-right corner to use the English interface. Click **日本語** in the same place to switch back. Press **中文** for Simplified Chinese, and press it again to return to the previous language. GodotProbe remembers your choice when you reopen it.
 
 Game node names, property identifiers, and game logs retain their original text.
 
@@ -236,7 +237,7 @@ Encrypted PCKs, proprietary packaging, and attaching to an already-running proce
 
 Undo restores recorded property values. In 3D, picking relies on collision geometry, so look up objects without a collider in the scene tree.
 
-Further reading in Japanese — [Feature matrix](docs/FEATURES.md) · [Reading snapshot differences](docs/SNAPSHOT_SEMANTICS.md) · [How GodotProbe works](shiyou.md)
+Further reading — [Feature matrix](docs/FEATURES.md) · [Reading snapshot differences](docs/SNAPSHOT_SEMANTICS.md) · [How GodotProbe works](shiyou.md)
 
 ## Walkthroughs
 
@@ -527,4 +528,4 @@ Altiveil develops GodotProbe as an unofficial tool. The source code is MIT-licen
 | GodotProbe | **Altiveil** |
 | Godot Engine | [Godot contributors](https://godotengine.org/) |
 | Wails | [Wails contributors](https://github.com/wailsapp/wails) |
-| CPython | [Python Software Foundation](https://www.python.org/psf/) |
+| CPython | [Python Software Foundation](https://www.python.org/psf/)
