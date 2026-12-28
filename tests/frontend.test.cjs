@@ -113,6 +113,7 @@ function fixture(practical = false, readBookmarks = false, readTimeline = false,
       return {json: async () => ({ok: true, result})};
     }
   });
+  vm.runInContext(fs.readFileSync(path.join(frontend, 'zh-cn.js'), 'utf8'), context);
   vm.runInContext(fs.readFileSync(path.join(frontend, 'locale.js'), 'utf8'), context);
   vm.runInContext(fs.readFileSync(path.join(frontend, 'app.js'), 'utf8'), context);
   if (practical) vm.runInContext(fs.readFileSync(path.join(frontend, 'practical.js'), 'utf8'), context);
@@ -163,6 +164,22 @@ test('switching language updates UI copy while preserving the current node and u
   f.elements.get('languageSwitch').click();
   assert.equal(f.elements.get('status').textContent, '操作中');
   assert.equal(f.elements.get('languageSwitch').textContent, 'English');
+});
+
+test('Chinese copy renders through the language table and returns to the previous language', async () => {
+  const storage = new Map();
+  const f = fixture(false, false, false, false, false, storage);
+  f.run('buttons()');
+  f.run('status(msg("プロパティ", "Properties"))');
+  f.elements.get('languageZh').click();
+  assert.equal(f.run('document.documentElement.lang'), 'zh-CN');
+  assert.equal(f.elements.get('languageZh').getAttribute('aria-pressed'), 'true');
+  assert.equal(f.elements.get('propertiesTab').getAttribute('aria-label'), '属性');
+  assert.equal(f.elements.get('status').textContent, '属性');
+  assert.equal(fixture(false, false, false, false, false, storage).run('document.documentElement.lang'), 'zh-CN');
+  f.elements.get('languageZh').click();
+  assert.equal(f.elements.get('status').textContent, 'プロパティ');
+  assert.equal(f.elements.get('languageZh').getAttribute('aria-pressed'), 'false');
 });
 
 test('dropping an EXE launches with the selected embedding, storage and save settings', async () => {
