@@ -107,7 +107,7 @@ pwsh scripts/build-release.ps1
 ```
 
 界面文案集中在 `desktop/frontend/locale.js`（多语言消息）与 `desktop/frontend/zh-cn.js`
-（简体中文词表，以英文文案为键，含带运行时效值的句式规则）。新增文案时同步补一条中文即可。
+（简体中文词表，以英文文案为键，含带运行时数值的句式规则）。新增文案时同步补一条中文即可。
 
 ## 许可与致谢
 
