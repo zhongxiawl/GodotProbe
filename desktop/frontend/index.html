@@ -14,6 +14,7 @@
       <div><div class="brand">ALTIVEIL</div><strong>GodotProbe</strong><div class="subtitle">Runtime Inspector</div></div>
       <div class="header-actions">
         <button id="languageSwitch" class="language-switch" type="button">English</button>
+        <button id="languageZh" class="language-switch" type="button" aria-pressed="false">中文</button>
         <span id="connection" data-en="No game connected">ゲーム未接続</span>
         <button id="appInfoButton" class="app-info-button" type="button" aria-haspopup="dialog" aria-controls="appInfo"
           aria-label="GodotProbeについて" data-en-aria-label="About GodotProbe"
@@ -25,7 +26,7 @@
   </header>
   <main id="workspace">
     <aside>
-      <div class="heading"><h1>Scene tree</h1><span id="count">0 nodes</span></div>
+      <div class="heading"><h1 data-en="Scene tree">Scene tree</h1><span id="count">0 nodes</span></div>
       <div class="row"><input id="search" placeholder="ノード・クラスを検索" data-en-placeholder="Find nodes or classes" aria-label="ノード検索" data-en-aria-label="Search nodes"><button id="pick" data-en="Pick from game view">画面から選択</button></div>
       <div id="pickResults" hidden></div>
       <div class="row tree-tools"><button id="pause" data-en="Pause">一時停止</button><input id="speed" type="number" min="0.01" max="10" step="0.1" value="1" aria-label="ゲーム速度" data-en-aria-label="Game speed" title="ゲーム速度 · 倍率" data-en-title="Game speed multiplier"><button id="setSpeed" data-en="Set speed">速度適用</button><span class="tool-divider"></span><button id="autoRefresh" data-en="Auto-refresh ON">自動更新 ON</button><select id="refreshInterval" aria-label="更新間隔" data-en-aria-label="Refresh interval" title="自動更新の間隔" data-en-title="Auto-refresh interval"><option value="500">0.5s</option><option value="1000">1s</option><option value="2000">2s</option></select></div>
@@ -71,7 +72,7 @@
         <button id="signalMore" hidden data-en="Show more">さらに表示</button>
       </div>
       <div id="consolePanel" hidden>
-        <div class="heading compact"><select id="consoleMode" aria-label="実行モード" data-en-aria-label="Execution mode"><option value="exec">GDScript</option><option value="evaluate">Expression</option></select><span id="consoleState" data-en="Disconnected">未接続</span><select id="pauseKey" aria-label="ゲーム内停止キー" data-en-aria-label="In-game pause key" title="ゲーム内の停止・再開キー" data-en-title="Key to pause or resume the game"><option>F8</option><option>F6</option><option>F10</option><option value="OFF">OFF</option></select><details class="inline-help"><summary aria-label="コードの使い方" data-en-aria-label="Console help" title="コードの使い方" data-en-title="Console help">?</summary><p><span data-en="target = selected object">target = 選択対象</span><br><span data-en="root = root window">root = ルートWindow</span><br><span data-en="context = dictionary shared between runs">context = 実行間で共有する辞書</span><br><span data-en="Use return to return a result">return で結果を返す</span><br><span data-en="Ctrl+Enter runs the code">Ctrl+Enterで実行</span><br><span data-en="F8 pauses or resumes the game">F8でゲーム内から停止・再開</span><br><span data-en="Undo does not revert side effects">副作用はUndo対象外</span><br><span data-en="Runs synchronously · Keep loops bounded">同期実行 · 無限ループは強制中断できません</span></p></details></div>
+        <div class="heading compact"><select id="consoleMode" aria-label="実行モード" data-en-aria-label="Execution mode"><option value="exec">GDScript</option><option value="evaluate" data-en="Expression">Expression</option></select><span id="consoleState" data-en="Disconnected">未接続</span><select id="pauseKey" aria-label="ゲーム内停止キー" data-en-aria-label="In-game pause key" title="ゲーム内の停止・再開キー" data-en-title="Key to pause or resume the game"><option>F8</option><option>F6</option><option>F10</option><option value="OFF">OFF</option></select><details class="inline-help"><summary aria-label="コードの使い方" data-en-aria-label="Console help" title="コードの使い方" data-en-title="Console help">?</summary><p><span data-en="target = selected object">target = 選択対象</span><br><span data-en="root = root window">root = ルートWindow</span><br><span data-en="context = dictionary shared between runs">context = 実行間で共有する辞書</span><br><span data-en="Use return to return a result">return で結果を返す</span><br><span data-en="Ctrl+Enter runs the code">Ctrl+Enterで実行</span><br><span data-en="F8 pauses or resumes the game">F8でゲーム内から停止・再開</span><br><span data-en="Undo does not revert side effects">副作用はUndo対象外</span><br><span data-en="Runs synchronously · Keep loops bounded">同期実行 · 無限ループは強制中断できません</span></p></details></div>
         <textarea id="expression" rows="6" spellcheck="false" aria-label="実行コード" data-en-aria-label="Code to run" placeholder="var position = target.get(&quot;position&quot;)&#10;print(position)&#10;return position"></textarea>
         <div class="row"><select id="snippets" aria-label="保存コード" data-en-aria-label="Saved scripts"><option value="" data-en="Saved scripts">保存コード</option></select><input id="snippetName" placeholder="コードの名前" data-en-placeholder="Script name" aria-label="保存名" data-en-aria-label="Save as"><button id="snippetSave" data-en="Save">保存</button><button id="snippetDelete" data-en="Delete">削除</button></div>
         <div class="row"><button id="evaluate" class="primary" data-en="Run">実行</button><select id="expressionHistory" aria-label="以前のコードを呼び出す" data-en-aria-label="Recall an earlier command"><option value="" data-en="Recall from history">履歴から入力</option></select><button id="clearConsole" data-en="Clear history">履歴消去</button></div>
@@ -81,9 +82,9 @@
         <pre id="logs" title="標準出力・標準エラーの直近30行" data-en-title="Last 30 lines of standard output and standard error" data-en="No log output">ログなし</pre>
       </div>
       <div id="objectsPanel" hidden>
-        <h3>Object ID</h3>
+        <h3 data-en="Object ID">Object ID</h3>
         <div class="row"><input id="objectId" placeholder="インスタンスID" data-en-placeholder="Instance ID" aria-label="Object ID"><button id="inspectId" data-en="Open">開く</button></div>
-        <h3>Singletons</h3>
+        <h3 data-en="Singletons">Singletons</h3>
         <button id="loadSingletons" data-en="Load list">一覧取得</button><div id="singletons"></div>
       </div>
       <div id="valuesPanel" hidden>
@@ -153,6 +154,7 @@
     <a id="altiveilGitHub" data-en="Altiveil on GitHub">Altiveil公式GitHub</a>
     <form method="dialog"><button type="submit" data-en="Close">閉じる</button></form>
   </dialog>
+  <script src="zh-cn.js"></script>
   <script src="locale.js"></script>
   <script src="app.js"></script>
   <script src="game-pane.js"></script>
