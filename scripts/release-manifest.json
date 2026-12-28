@@ -57,6 +57,7 @@
     "signals.js",
     "style.css",
     "theme.css",
-    "timeline.js"
+    "timeline.js",
+    "zh-cn.js"
   ]
 }
